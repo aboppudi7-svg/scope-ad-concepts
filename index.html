@@ -84,6 +84,54 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
   .cols,.two{grid-template-columns:minmax(0,1fr)}
   .faq div{grid-template-columns:minmax(0,1fr)}
 }
+
+/* --- exploded view (scroll-linked) --- */
+.explode{border-top:1px solid var(--line);padding:0}
+.explode .stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding:48px 0}
+.explode svg{width:100%;height:auto;max-height:78vh;display:block}
+.explode .part{transform:translate(calc(var(--dx,0px)*var(--p,1)),calc(var(--dy,0px)*var(--p,1)));transition:transform .08s linear}
+.explode .tag{opacity:var(--p,1)}
+.explode .shape{fill:var(--surface);stroke:var(--ink);stroke-width:2.5}
+.explode .shape.hot{fill:var(--mark)}
+.explode .lead{stroke:var(--line);stroke-width:1.5}
+.explode text{font-family:var(--body);fill:var(--ink);font-size:17px;font-weight:600}
+.explode text.k{font-family:var(--mono);font-size:11.5px;font-weight:400;fill:var(--muted);letter-spacing:.06em}
+.explode text.k.new{fill:var(--accent);font-weight:500}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){
+  .explode.live{height:230vh}
+  .explode.live .stick{position:sticky;top:0;height:100vh;padding:0}
+}
+/* --- image accordion --- */
+.acc{display:flex;gap:10px;margin-top:28px;height:420px}
+.panel{position:relative;flex:1 1 0;min-width:0;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--surface);transition:flex-grow .45s cubic-bezier(.2,.7,.2,1);cursor:pointer;outline-offset:3px}
+.panel:focus-visible{outline:2px solid var(--accent)}
+.acc:not(:hover):not(:focus-within) .panel:nth-child(1),.panel:hover,.panel:focus-visible,.panel:focus-within{flex-grow:4.2}
+.acc:hover .panel:not(:hover){flex-grow:1}
+.panel .ad{position:absolute;inset:0;width:560px;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;padding:28px;gap:12px;opacity:0;transition:opacity .3s}
+.acc:not(:hover):not(:focus-within) .panel:nth-child(1) .ad,.panel:hover .ad,.panel:focus-within .ad,.panel:focus-visible .ad{opacity:1}
+.acc:hover .panel:not(:hover) .ad{opacity:0}
+.panel .ad h3{font-size:34px;line-height:1.02}
+.panel .ad p{color:var(--muted);font-size:15.5px;margin-top:10px}
+.panel .ad .pill{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px}
+.panel .ad svg{width:190px;height:auto}
+.panel .spine{position:absolute;left:0;bottom:0;top:0;width:100%;display:flex;align-items:flex-end;padding:14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg);justify-content:flex-start;transition:opacity .2s}
+.acc:not(:hover):not(:focus-within) .panel:nth-child(1) .spine,.panel:hover .spine,.panel:focus-within .spine{opacity:0}
+.acc:hover .panel:not(:hover) .spine{opacity:1}
+.p1{background:linear-gradient(160deg,var(--surface),var(--paper))}
+.ad .b{fill:var(--surface);stroke:var(--ink);stroke-width:2.5}
+.ad .b.hot{fill:var(--mark)}
+.ad .t{font-family:var(--mono);font-size:13px;fill:var(--muted)}
+.sheet{transition:transform .2s ease-out;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+@media (max-width:760px){
+  .explode .stick{grid-template-columns:minmax(0,1fr)}
+  .acc{flex-direction:column;height:auto}
+  .panel{flex:none!important;height:auto}
+  .panel .ad{position:static;width:auto;opacity:1!important;grid-template-columns:minmax(0,1fr) 110px;padding:20px}
+  .panel .ad svg{width:110px}
+  .panel .ad h3{font-size:26px}
+  .panel .spine{display:none}
+}
+@media (prefers-reduced-motion:reduce){.panel,.panel .ad,.sheet,.explode .part{transition:none}}
 </style>
 </head>
 <body>
@@ -112,6 +160,64 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
       </div>
     </div>
   </div>
+
+
+  <section class="explode" id="explode">
+    <div class="stick">
+      <div>
+        <span class="label">The idea</span>
+        <h2 style="margin-top:10px">Every product has more to say than its ads do.</h2>
+        <p class="note">Scroll and this made-up bottle comes apart into the facts on its own product page. Two are already in its ads. Two have never been used. A concept starts with one of those.</p>
+      </div>
+      <svg viewBox="0 0 560 600" role="img" aria-label="A drinks bottle drawn in four parts, each labelled with a product fact and whether current ads use it">
+        <g class="part" style="--dy:-110px">
+          <rect class="shape" x="130" y="150" width="60" height="44" rx="8"/>
+          <g class="tag"><line class="lead" x1="196" y1="172" x2="286" y2="172"/><text class="k" x="296" y="162">ALREADY IN ITS ADS</text><text x="296" y="184">Opens with one hand</text></g>
+        </g>
+        <g class="part" style="--dy:-55px;--dx:0px">
+          <rect class="shape" x="142" y="194" width="36" height="22"/>
+          <path class="shape" style="fill:none" d="M178 205 C 236 205, 244 262, 216 300"/>
+          <g class="tag"><line class="lead" x1="240" y1="240" x2="286" y2="240"/><text class="k" x="296" y="230">ALREADY IN ITS ADS</text><text x="296" y="252">Carry strap built in</text></g>
+        </g>
+        <g class="part">
+          <rect class="shape hot" x="100" y="216" width="120" height="230" rx="26"/>
+          <g class="tag"><line class="lead" x1="226" y1="340" x2="286" y2="340"/><text class="k new" x="296" y="330">NOT IN ANY AD</text><text x="296" y="352">Two sizes, 16 oz and 24 oz</text></g>
+        </g>
+        <g class="part" style="--dy:90px">
+          <rect class="shape" x="100" y="446" width="120" height="26" rx="10"/>
+          <g class="tag"><line class="lead" x1="226" y1="459" x2="286" y2="459"/><text class="k new" x="296" y="449">NOT IN ANY AD</text><text x="296" y="471">Repaired free, for life</text></g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">What a concept looks like</span>
+    <h2>Four angles, four ads.</h2>
+    <p class="note">Illustrated mock-ups for the same made-up bottle, to show the format. Not client work. Hover or tap a panel to open it.</p>
+    <div class="acc">
+      <div class="panel p1" tabindex="0">
+        <span class="spine">Angle 1 · the size range</span>
+        <div class="ad"><div><h3>Pick your size.</h3><p>16 oz for the commute. 24 oz for the trail.</p><span class="pill">Shop both</span></div>
+          <svg viewBox="0 0 190 260" aria-hidden="true"><rect class="b" x="24" y="96" width="60" height="120" rx="16"/><rect class="b" x="40" y="74" width="28" height="22" rx="5"/><text class="t" x="34" y="240">16 oz</text><rect class="b hot" x="104" y="56" width="66" height="160" rx="18"/><rect class="b" x="122" y="34" width="30" height="22" rx="5"/><text class="t" x="118" y="240">24 oz</text></svg></div>
+      </div>
+      <div class="panel" tabindex="0">
+        <span class="spine">Angle 2 · the repair promise</span>
+        <div class="ad"><div><h3>Broke it? Send it back.</h3><p>Repaired free, for as long as you own it.</p><span class="pill">See the warranty</span></div>
+          <svg viewBox="0 0 190 260" aria-hidden="true"><rect class="b" x="60" y="66" width="70" height="160" rx="18"/><rect class="b" x="80" y="44" width="30" height="22" rx="5"/><circle class="b hot" cx="132" cy="96" r="30"/><text class="t" x="113" y="101" style="fill:var(--ink)">LIFE</text></svg></div>
+      </div>
+      <div class="panel" tabindex="0">
+        <span class="spine">Angle 3 · hands free</span>
+        <div class="ad"><div><h3>Both hands back.</h3><p>The strap is part of the bottle, not an extra.</p><span class="pill">Shop now</span></div>
+          <svg viewBox="0 0 190 260" aria-hidden="true"><path class="b hot" style="fill:none;stroke:var(--accent);stroke-width:7" d="M110 54 C 176 54, 182 150, 132 200"/><rect class="b" x="60" y="66" width="70" height="160" rx="18"/><rect class="b" x="80" y="44" width="30" height="22" rx="5"/></svg></div>
+      </div>
+      <div class="panel" tabindex="0">
+        <span class="spine">Angle 4 · who makes it</span>
+        <div class="ad"><div><h3>Two people. One bottle.</h3><p>Designed and packed by the family that answers your email.</p><span class="pill">Our story</span></div>
+          <svg viewBox="0 0 190 260" aria-hidden="true"><circle class="b" cx="52" cy="80" r="22"/><path class="b" d="M22 170 a30 46 0 0 1 60 0 z"/><circle class="b hot" cx="138" cy="80" r="22"/><path class="b" d="M108 170 a30 46 0 0 1 60 0 z"/><rect class="b" x="80" y="150" width="30" height="76" rx="9"/><rect class="b" x="88" y="138" width="14" height="12" rx="3"/></svg></div>
+      </div>
+    </div>
+  </section>
 
   <section>
     <span class="label">What you get</span>
@@ -190,5 +296,34 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);display:flex;flex-wr
     <div><a href="mailto:akhilesh@scoperesearchers.com">akhilesh@scoperesearchers.com</a></div>
   </footer>
 </div>
+<script>
+(function(){
+  var ex=document.getElementById('explode');
+  var fine=window.matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)');
+  function tick(){
+    if(!fine.matches){ex.classList.remove('live');ex.style.removeProperty('--p');return;}
+    ex.classList.add('live');
+    var r=ex.getBoundingClientRect(),span=r.height-window.innerHeight;
+    var p=span>0?Math.min(1,Math.max(0,-r.top/span)):1;
+    ex.style.setProperty('--p',Math.min(1,p*1.25).toFixed(3));
+  }
+  var queued=false;
+  function onScroll(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;tick();});}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  tick();
+  var sheet=document.querySelector('.sheet');
+  if(sheet&&window.matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+    var hero=document.querySelector('.hero');
+    hero.addEventListener('pointermove',function(e){
+      var b=sheet.getBoundingClientRect();
+      var x=(e.clientX-(b.left+b.width/2))/b.width,y=(e.clientY-(b.top+b.height/2))/b.height;
+      sheet.style.setProperty('--ry',(Math.max(-1,Math.min(1,x))*7).toFixed(2)+'deg');
+      sheet.style.setProperty('--rx',(Math.max(-1,Math.min(1,y))*-7).toFixed(2)+'deg');
+    });
+    hero.addEventListener('pointerleave',function(){sheet.style.setProperty('--rx','0deg');sheet.style.setProperty('--ry','0deg');});
+  }
+})();
+</script>
 </body>
 </html>
