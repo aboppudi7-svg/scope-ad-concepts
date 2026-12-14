@@ -26,37 +26,44 @@ img{display:block;max-width:100%}
 .mono{font:400 12.5px/1.4 var(--mono);letter-spacing:.01em}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
-/* top */
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:24px 0}
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);display:flex;flex-direction:column;color:#fff;background:#14140f;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,12,9,.86) 0%,rgba(12,12,9,.62) 38%,rgba(12,12,9,0) 68%),linear-gradient(0deg,rgba(12,12,9,.55) 0%,rgba(12,12,9,0) 38%),linear-gradient(180deg,rgba(12,12,9,.5) 0%,rgba(12,12,9,0) 20%)}
+.hero .wrap{width:100%;flex:1;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0}
 .brand{font:500 16px/1 var(--sans);text-decoration:none;display:flex;align-items:center;gap:9px}
 .brand i{width:9px;height:9px;border-radius:50%;background:var(--red);display:block}
-.top nav{display:flex;gap:clamp(16px,2.4vw,34px);font-size:15px}
-.top nav a{text-decoration:none}
-.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
-
-/* hero */
-.hero{padding:clamp(56px,13vh,150px) 0 clamp(44px,8vh,96px)}
-h1{font:400 clamp(54px,10.4vw,168px)/.9 var(--serif);letter-spacing:-.028em;margin:0;text-wrap:balance}
-h1 em{font-style:italic;color:var(--red)}
-.hero-row{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:clamp(36px,7vh,80px);align-items:end}
-.hero-row .who{grid-column:1 / span 4;color:var(--mute)}
-.hero-row .say{grid-column:7 / -1}
-.lede{font-size:clamp(18px,1.55vw,22px);line-height:1.42;margin:0 0 26px;max-width:36em}
-.acts{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
-.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font:500 15px/1 var(--sans);padding:15px 22px;border-radius:999px;transition:background .2s}
-.btn:hover{background:var(--red)}
-.txt{font-size:15px;text-underline-offset:4px}
+.top nav{display:flex;gap:4px;font-size:14.5px;background:rgba(238,238,234,.94);color:var(--ink);padding:5px;border-radius:999px}
+.top nav a{text-decoration:none;padding:9px 15px;border-radius:999px;transition:background .2s}
+.top nav a:hover{background:rgba(17,17,16,.09)}
+.top nav a.go{background:var(--ink);color:var(--paper)}
+.top nav a.go:hover{background:var(--red)}
+.pitch{margin-top:auto;padding:clamp(40px,9vh,96px) 0 clamp(54px,9vh,92px);max-width:780px}
+.chip{display:inline-block;font:400 12.5px/1 var(--mono);background:rgba(255,255,255,.13);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px 11px;border-radius:4px;margin-bottom:22px}
+h1{font:400 clamp(50px,7.7vw,122px)/.92 var(--serif);letter-spacing:-.026em;margin:0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--yellow)}
+.lede{font-size:clamp(17px,1.4vw,20px);line-height:1.45;margin:26px 0 0;max-width:33em;color:rgba(255,255,255,.9)}
+.from{font:400 clamp(24px,2.3vw,32px)/1.1 var(--serif);margin:26px 0 0}
+.from span{font:400 15px/1.4 var(--sans);color:rgba(255,255,255,.8);margin-left:10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.btn{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font:500 15px/1 var(--sans);padding:15px 22px;border-radius:999px;border:1px solid #fff;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--yellow);border-color:var(--yellow)}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.line:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.cred{position:absolute;right:var(--pad);bottom:22px;margin:0;color:rgba(255,255,255,.72);text-align:right}
 
 /* section heads */
 .sec{border-top:1px solid var(--ink);padding:22px 0 clamp(72px,13vh,150px)}
+main>.sec:first-child{border-top:0;padding-top:clamp(48px,8vh,88px)}
 .head{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:baseline;margin-bottom:clamp(30px,5vh,56px)}
 .head h2{grid-column:1 / span 6;font:400 clamp(32px,3.7vw,54px)/1 var(--serif);letter-spacing:-.015em;margin:0}
 .head p{grid-column:7 / -1;margin:0;color:var(--mute);font-size:15px;max-width:44em}
 
 /* work */
-.work{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px)}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(34px,4vw,60px) clamp(14px,1.6vw,24px)}
 .work figure{margin:0}
-.work figure:nth-child(2){margin-top:clamp(0px,6vw,88px)}
+.work figure:nth-child(3n+2){margin-top:clamp(0px,6vw,88px)}
 .shot{position:relative;aspect-ratio:4/5;overflow:hidden;background:#d9d9d2}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .work figure:hover .shot img{transform:scale(1.025)}
@@ -111,12 +118,17 @@ footer .ask{color:#a5a59d;margin:0 0 18px}
 
 @media (max-width:860px){
   .top nav a.hide{display:none}
-  .hero-row{display:block}
-  .hero-row .who{margin-bottom:22px}
+  .hero{min-height:0;display:block}
+  .hero>img{inset:0 0 auto 0;height:44svh;object-position:66% 50%}
+  .hero::before{inset:0 0 auto 0;height:calc(44svh + 1px);background:linear-gradient(0deg,#14140f 0%,rgba(20,20,15,0) 42%),linear-gradient(180deg,rgba(12,12,9,.6) 0%,rgba(12,12,9,0) 30%)}
+  .hero .wrap{display:block}
+  .pitch{padding:calc(44svh - 104px) 0 26px}
+  .from span{display:block;margin:8px 0 0}
+  .cred{position:static;text-align:left;padding:0 var(--pad) 24px}
   .head{display:block}
   .head p{margin-top:12px}
   .work{grid-template-columns:1fr;gap:34px}
-  .work figure:nth-child(2){margin-top:0}
+  .work figure:nth-child(3n+2){margin-top:0}
   .ad b{font-size:30px}
   .ad span{font-size:15px}
   .get{display:block}
@@ -129,43 +141,45 @@ footer .ask{color:#a5a59d;margin:0 0 18px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .shot img,.btn{transition:none}
+  .shot img,.btn,.top nav a{transition:none}
   .work figure:hover .shot img{transform:none}
 }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#top" id="top"><i></i>Scope</a>
-    <nav aria-label="Sections">
-      <a class="hide" href="#work">Samples</a>
-      <a class="hide" href="#pricing">Pricing</a>
-      <a class="hide" href="#questions">Questions</a>
-      <a href="mailto:akhilesh@scoperesearchers.com?subject=Ad%20concept">Email</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
+<section class="hero" id="top">
+  <img src="img/hero.jpg" width="2048" height="1152" alt="A hand sets a green steel water bottle down on the tailgate of an old pickup on a forest road at dusk." fetchpriority="high">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#top"><i></i>Scope</a>
+      <nav aria-label="Sections">
+        <a class="hide" href="#work">Samples</a>
+        <a class="hide" href="#pricing">Pricing</a>
+        <a class="hide" href="#questions">Questions</a>
+        <a class="go" href="mailto:akhilesh@scoperesearchers.com?subject=Ad%20concept">Email</a>
+      </nav>
+    </header>
+    <div class="pitch">
+      <span class="chip">For product brands that sell online</span>
       <h1>The ad angle you <em>haven't run</em> yet.</h1>
-      <div class="hero-row">
-        <p class="who mono">Ad concepts for product brands<br>that sell online</p>
-        <div class="say">
-          <p class="lede">I read what your current ads already say, find one true thing about your product they leave out, and turn it into a still image and a short video built from your own product photos.</p>
-          <div class="acts">
-            <a class="btn" href="mailto:akhilesh@scoperesearchers.com?subject=Ad%20concept">Ask for a free concept</a>
-            <a class="txt" href="mailto:akhilesh@scoperesearchers.com?subject=Ad%20concept">akhilesh@scoperesearchers.com</a>
-          </div>
-        </div>
+      <p class="lede">I read what your current ads already say, find one true thing about your product they leave out, and turn it into a still image and a short video built from your own product photos.</p>
+      <p class="from">First concept free<span>Then a $750 pilot, if you want more.</span></p>
+      <div class="acts">
+        <a class="btn" href="mailto:akhilesh@scoperesearchers.com?subject=Ad%20concept">Ask for a free concept</a>
+        <a class="btn line" href="#work">See sample concepts</a>
       </div>
-    </section>
+    </div>
+  </div>
+  <p class="cred mono">Sample image, made-up brand</p>
+</section>
 
+<div class="wrap">
+  <main>
     <section class="sec" id="work">
       <div class="head">
         <h2>Sample concepts</h2>
-        <p>Three angles for one made-up bottle brand, to show how a concept looks. The images were made with AI tools. This is not client work.</p>
+        <p>Six angles for one made-up bottle brand, to show how a concept looks. The images, including the one at the top of this page, were made with AI tools. This is not client work.</p>
       </div>
       <div class="work">
         <figure>
@@ -196,6 +210,36 @@ footer .ask{color:#a5a59d;margin:0 0 18px}
           <figcaption>
             <span class="n mono">03</span><strong>What it's made of</strong>
             <p>The material is on the product page and nowhere in the ads.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="shot">
+            <img src="img/ad-04.jpg" width="1200" height="1500" loading="lazy" alt="Two hikers sitting on a summit at sunset, one passing a green steel bottle to the other.">
+            <div class="ad"><b>Big enough for two.</b><span>Carry one. Share it at the top.</span><u>Shop the large</u></div>
+          </div>
+          <figcaption>
+            <span class="n mono">04</span><strong>Who it's shared with</strong>
+            <p>The large size is listed on the site. No ad says what the extra room is for.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="shot light">
+            <img src="img/ad-05.jpg" width="1200" height="1500" loading="lazy" alt="Three green steel bottles, small, medium and large, in a row on a yellow background.">
+            <div class="ad"><b>Short walk. Long day. Overnight.</b><span>Three sizes, same steel.</span><u>Pick a size</u></div>
+          </div>
+          <figcaption>
+            <span class="n mono">05</span><strong>The whole range</strong>
+            <p>Current ads only ever show one bottle. Most shoppers don't know there are three.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="shot">
+            <img src="img/ad-06.jpg" width="1200" height="1500" loading="lazy" alt="A dented, scratched green steel bottle on a workbench beside a pair of work gloves.">
+            <div class="ad"><b>Dented. Still cold.</b><span>Covered for life, dents and all.</span><u>Read the warranty</u></div>
+          </div>
+          <figcaption>
+            <span class="n mono">06</span><strong>How long it lasts</strong>
+            <p>The lifetime warranty sits in the site footer and in none of the ads.</p>
           </figcaption>
         </figure>
       </div>
